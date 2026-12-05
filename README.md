@@ -18,12 +18,13 @@ KT AIVLE School 빅프로젝트 (AIVLE Team 25, 6인), **우수상**
 | 배포 자동화 | GitHub Actions + OIDC로 프론트(S3, CloudFront), 백엔드(ECR, ECS) 배포 | [`deploy-backend.yml`](.github/workflows/deploy-backend.yml), [`deploy-frontend.yml`](.github/workflows/deploy-frontend.yml) |
 | 디지털 트윈 2D 지도 | Kakao Map API로 야드 지도 화면 구현 | [`KakaoYardMap.jsx`](frontend/src/components/digitalTwin/KakaoYardMap.jsx) |
 | 3D 설비 상세 화면 | 설비 상세 3D 화면 구현 | [`FactoryDetailTwin.jsx`](frontend/src/pages/admin/FactoryDetailTwin.jsx) |
+| 시설 데이터 | 시설 15곳의 이름과 좌표를 만들어 작업허가서 분석 기능에 CSV로 제공. 팀원의 위험도 예측 모델도 이 좌표로 학습 시나리오를 만듦 | [`geojeShipyardTags.json`](frontend/src/components/digitalTwin/geojeShipyardTags.json), [`shipyard_facilities_gps.csv`](ai/permit_analysis/data/shipyard_facilities_gps.csv) |
 
 팀원이 만든 부분: 위험도 예측 모델, 백엔드(Spring Boot), 작업 허가서 RAG, 작업자 안전 상태 감지 등
 
 ## 알려진 한계
-- 실시간 카메라는 연결하지 않고, 저장된 CCTV 데이터로 시뮬레이션했습니다.
-- 한화오션이 보안구역이라 지도 좌표는 검증용 값입니다.
+- 실시간 카메라는 연결하지 않았습니다. CCTV 화면은 저장된 CCTV 데이터로 시뮬레이션했고, 디지털 트윈 지도의 감지 값은 정해진 시나리오 값입니다(화면에 VALIDATION DATA로 표시).
+- 한화오션이 보안구역이라 지도 경계는 홈페이지 시설 안내를 보고 직접 그린 근사값입니다.
 - 프로젝트 종료 후 AWS 계정을 닫아 라이브 데모는 없습니다.
 
 ---
